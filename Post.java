@@ -1,14 +1,20 @@
-package project;
-
+/** Placeholder for the Post type returned by createPost, shareCulture, etc. */
 class Post {
-
     private String content;
 
-    public Post(String content) {
+    Post(String content) {
         this.content = content;
     }
 
-    public String getContent() {
+    String getContent() {
         return content;
+    }
+
+    // ----- Encapsulation -----
+    /**
+     * @param content the content to set
+     */
+    public void setContent(String content) {
+        this.content = content;
     }
 }
