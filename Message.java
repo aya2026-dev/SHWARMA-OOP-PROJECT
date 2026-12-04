@@ -1,32 +1,31 @@
-class Message {
-    private int chatID;
-    private String messageText;
+public class Message extends Content {
 
-    Message(int chatID, String messageText) {
-        this.chatID = chatID;
-        this.messageText = messageText;
+    private String sender;
+
+    public Message(int contentID, String text, String sender) {
+        super(contentID, text);
+        this.sender = sender;
     }
 
-    int getChatID() {
-        return chatID;
+
+    public String getSender() {
+        return sender;
     }
 
-    String getMessageText() {
-        return messageText;
-    }
-    
-    // ----- Encapsulation -----
-    /**
-     * @param chatID the chatID to set
-     */
-    public void setChatID(int chatID) {
-        this.chatID = chatID;
+
+    public void setSender(String sender) {
+        this.sender = sender;
     }
 
-    /**
-     * @param messageText the messageText to set
-     */
-    public void setMessageText(String messageText) {
-        this.messageText = messageText;
+    @Override
+    public void displayDetails() {
+        System.out.println("Message ID: " + contentID);
+        System.out.println("Sender: " + sender);
+        System.out.println("Message: " + text);
+    }
+
+    @Override
+    public String toFileString() {
+        return contentID + "," + sender + "," + text;
     }
 }

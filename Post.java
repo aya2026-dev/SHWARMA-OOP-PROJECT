@@ -1,20 +1,31 @@
-/** Placeholder for the Post type returned by createPost, shareCulture, etc. */
-class Post {
-    private String content;
+public class Post extends Content {
 
-    Post(String content) {
-        this.content = content;
+    private String title;
+
+    public Post(int contentID, String text, String title) {
+        super(contentID, text);
+        this.title = title;
     }
 
-    String getContent() {
-        return content;
+
+    public String getTitle() {
+        return title;
     }
 
-    // ----- Encapsulation -----
-    /**
-     * @param content the content to set
-     */
-    public void setContent(String content) {
-        this.content = content;
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    @Override
+    public void displayDetails() {
+        System.out.println("Post ID: " + contentID);
+        System.out.println("Title: " + title);
+        System.out.println("Text: " + text);
+    }
+
+    @Override
+    public String toFileString() {
+        return contentID + "," + title + "," + text;
     }
 }
